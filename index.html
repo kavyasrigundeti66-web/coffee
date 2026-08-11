@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coffee Rating Application</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-mug-hot"></i>
+
+        <span>Coffee Rating App</span>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        ☕ Coffee Rating Application
+    </h1>
+
+    <p>
+        Discover delicious coffee varieties and vote for your favourite one.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <div class="coffee-container">
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            <div class="image-box">
+
+                <img src="{{ url_for('static', filename='images/' + coffee.image) }}"
+                     alt="{{ coffee.name }}">
+
+            </div>
+
+            <div class="details">
+
+                <h2>
+
+                    {{ coffee.name }}
+
+                </h2>
+
+                <p>
+
+                    {{ coffee.description }}
+
+                </p>
+
+                <div class="vote-section">
+
+                    <div class="vote-count">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        {{ coffee.votes }} Votes
+
+                    </div>
+
+                    <form action="{{ url_for('vote', id=coffee.id) }}"
+                          method="POST">
+
+                        <button type="submit">
+
+                            <i class="fa-solid fa-thumbs-up"></i>
+
+                            Vote
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h3>
+
+        <i class="fa-solid fa-mug-hot"></i>
+
+        Coffee Rating Application
+
+    </h3>
+
+    <p>
+
+        Built with Flask & SQLite
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>
